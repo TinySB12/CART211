@@ -1,0 +1,150 @@
+
+body {
+    background: linear-gradient(
+        to bottom,
+        #87CEEB,
+        #B9E4F9,
+        #FFF1D6
+    );
+    margin: 0;
+    height: 100vh;
+}
+
+
+.top-container {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding-left: 25px;
+    box-sizing: border-box;
+}
+
+
+#Logo {
+    width: 250px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+main {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: -70px;
+    pointer-events: none;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 25px;
+    padding: 0 15px;
+    width: 400px;
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+.search-container i {
+    color: gray;
+    margin-right: 10px;
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    background: transparent;
+    font-size: 16px;
+    width: 100%;
+}
+
+#Hills {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.clouds img {
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 70%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    animation: cloudScroll 90s linear infinite reverse;
+}
+
+.clouds img:nth-child(2) {
+    left: 100%;
+}
+
+.clouds img#GlitchCloud {
+    position: absolute;
+    top: 25%;
+    left: 0;
+
+    width: 150px;
+    height: auto;
+
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+
+    animation: glitchCloudScroll 60s linear infinite;
+}
+
+@keyframes glitchFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes glitchCloudScroll {
+    from {
+        transform: translateX(-150px);
+    }
+
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+@keyframes cloudScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
