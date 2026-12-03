@@ -12,12 +12,27 @@ body {
 
 
 .top-container {
-    width: 100%;
+    font-family: "DynaPuff", system-ui;
+    color: #3639d8;
+    position: fixed;
+    top: 25px;
+    left: 30px;
+    background-color: white;
+    border-radius: 20px;
+    width: fit-content;
     height: 60px;
     display: flex;
     align-items: center;
-    padding-left: 25px;
+    justify-content: center;
+    padding: 0 25px;
     box-sizing: border-box;
+}
+
+.top-container a{
+    
+    text-decoration: none;
+    color: inherit;
+
 }
 
 
