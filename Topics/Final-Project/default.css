@@ -52,6 +52,16 @@ body {
     -webkit-user-drag: none;
 }
 
+#entity {
+    position: fixed;
+    left: 5%;
+    top: 35%;
+    transform: translateY(-50%);
+
+    width: 400px;
+    height: auto;
+}
+
 
 main {
     position: fixed;
