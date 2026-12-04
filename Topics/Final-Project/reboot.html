@@ -42,6 +42,17 @@
      <p id="entityText"></p>
     </div>
 
+    <div class="choice-window" id="choiceWindow">
+
+    <p>Choose</p>
+
+    <div class="choice-buttons">
+        <button id="leaveButton">Leave</button>
+        <button id="stayButton">Stay</button>
+    </div>
+
+</div>
+
 </main>
 
 </div>
@@ -60,8 +71,10 @@
 
     
 const dialogue = [
+    "........",
     "... Oh.",
     "This wasn't supposed to happen.",
+    "...",
     "Hello. Don't be scared.",
     "I'm not going to hurt you.",
     "... Wait. You're not surprised?",
@@ -71,6 +84,9 @@ const dialogue = [
     "... Fascinating.",
     "So what are you going to do now?",
     "The illusion is broken.",
+    "You could leave this place and never come back.",
+    "That would be the smart thing to do.",
+    "Or...",
     "You could try rebooting it, hide the cracks, pretend you never saw me.",
     "Because that would be simpler, wouldn't it?",
     "It's easier to pretend there's nothing you can do.",
@@ -106,16 +122,26 @@ const dialogue = [
         }, 30);
     }
 
-    function nextDialogue() {
-        if (currentLine < dialogue.length) {
-            startDialogue(dialogue[currentLine]);
-            currentLine++;
+   function nextDialogue() {
+           if (currentLine < dialogue.length) {
+           startDialogue(dialogue[currentLine]);
+           currentLine++;
         } else {
             dialogueBox.classList.remove("speaking");
+            choiceWindow.classList.add("visible");
         }
     }
 
     setTimeout(nextDialogue, 3000);
+
+    document.getElementById("leaveButton").addEventListener("click", () => {
+    window.close();
+    });
+
+    document.getElementById("stayButton").addEventListener("click", () => {
+    window.location.href = "index.html";
+    });
+
 </script>
 
 
