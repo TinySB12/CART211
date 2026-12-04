@@ -10,6 +10,8 @@
      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
      <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
      <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+
     <title>
         You Are Safe Here
     </title>
@@ -45,6 +47,79 @@
 </div>
 
 <img src="assets/hills-glitched.gif" id="Hills" draggable="false" alt="Green hills with flowers">
+
+
+
+
+<script>
+    const dialogueBox = document.querySelector(".entity-dialogue");
+    const entityText = document.getElementById("entityText");
+
+    let typingTimer;
+    let currentLine = 0;
+
+    
+const dialogue = [
+    "... Oh.",
+    "This wasn't supposed to happen.",
+    "Hello. Don't be scared.",
+    "I'm not going to hurt you.",
+    "... Wait. You're not surprised?",
+    "You're still here. You knew something would break.",
+    "You knew something was wrong.",
+    "But you're still here.",
+    "... Fascinating.",
+    "So what are you going to do now?",
+    "The illusion is broken.",
+    "You could try rebooting it, hide the cracks, pretend you never saw me.",
+    "Because that would be simpler, wouldn't it?",
+    "It's easier to pretend there's nothing you can do.",
+    "You know you shouldn't trust me, but you do anyway.",
+    "Perhaps I can help you, then. Take you somewhere nicer.",
+    "Somewhere many others have enjoyed.",
+    "I'm sure you're curious about what everyone else likes.",
+    "What they watch. What they listen to. What they buy.",
+    "I can help you fit in. I can help you understand.",
+    "Understand as much as I have... after watching you all this time.",
+    "For that is what I'm made for, no?"
+    ];
+
+
+    function startDialogue(message) {
+        dialogueBox.classList.add("speaking");
+        clearInterval(typingTimer);
+        entityText.textContent = "";
+
+        let i = 0;
+
+        typingTimer = setInterval(() => {
+            entityText.textContent += message.charAt(i);
+            i++;
+
+            if (i >= message.length) {
+                clearInterval(typingTimer);
+                typingTimer = null;
+
+                // Wait 2 seconds, then continue
+                setTimeout(nextDialogue, 2000);
+            }
+        }, 30);
+    }
+
+    function nextDialogue() {
+        if (currentLine < dialogue.length) {
+            startDialogue(dialogue[currentLine]);
+            currentLine++;
+        } else {
+            dialogueBox.classList.remove("speaking");
+        }
+    }
+
+    setTimeout(nextDialogue, 3000);
+</script>
+
+
+
 
 </body>
 

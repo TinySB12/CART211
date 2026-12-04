@@ -62,6 +62,67 @@ body {
     height: auto;
 }
 
+#entityText {
+    white-space: normal;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    line-height: 1.2;
+}
+
+.entity-dialogue {
+    font-family: "Geist Pixel", sans-serif;
+    position: fixed;
+    left: 12%;
+    top: 60%;
+    width: 400px;
+    height: auto;
+    min-height: 130px;
+    background-color: black;
+    border: 2px solid white;
+    border-radius: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 5;
+    color: white;
+    font-size: 16px;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.entity-dialogue::before {
+    content: "";
+    position: absolute;
+
+    left: 40px;
+    top: -26px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 13px solid transparent;
+    border-right: 13px solid transparent;
+    border-bottom: 26px solid white;
+}
+
+.entity-dialogue::after {
+    content: "";
+    position: absolute;
+
+    left: 42px;
+    top: -20px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 22px solid black;
+}
+
+.entity-dialogue.speaking {
+    opacity: 1;
+    visibility: visible;
+}
 
 main {
     position: fixed;
@@ -221,5 +282,21 @@ main {
 
     50% {
         transform: translateY(-5px);
+    }
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
     }
 }
