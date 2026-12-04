@@ -38,16 +38,49 @@
     <main>
     <img src="assets/logo.png" id="Logo" draggable="false" alt="My Logo">
 
-    <div class="search-container">
+    <div class="search-container" id="searchContainer">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input type="text" placeholder="Search...">
     </div>
+
+    <div class="search-popup" id="searchPopup">
+
+    <p>We already have some wonderful things picked out for you!</p>
+
+    <div class="search-popup-buttons">
+
+        <button onclick="window.location.href='results.html'">
+            Take me there!
+        </button>
+
+        <button id="closePopup">
+            Maybe later...
+        </button>
+
+    </div>
+
+</div>
 
 </main>
 
 </div>
 
 <img src="assets/hills.png" id="Hills" draggable="false" alt="Green hills with flowers">
+
+<script>
+    const searchContainer = document.getElementById("searchContainer");
+    const searchPopup = document.getElementById("searchPopup");
+    const closePopup = document.getElementById("closePopup");
+
+    searchContainer.addEventListener("click", () => {
+        searchPopup.classList.add("visible");
+    });
+
+    closePopup.addEventListener("click", () => {
+        searchPopup.classList.remove("visible");
+    });
+</script>
+
 
 </body>
 

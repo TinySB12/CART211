@@ -1,13 +1,23 @@
 
 body {
+
+    background: none;
+    margin: 0;
+    height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
     background: linear-gradient(
         to bottom,
         #87CEEB,
         #B9E4F9,
         #FFF1D6
     );
-    margin: 0;
-    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
 }
 
 
@@ -217,6 +227,78 @@ main {
     width: 100%;
 }
 
+
+.search-popup {
+    font-family: "DynaPuff", system-ui;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 380px;
+    max-width: 85vw;
+
+    background-color: white;
+    border: 3px solid #91c9f5;
+    border-radius: 25px;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    color: #3639d8;
+    text-align: center;
+    font-size: 15px;
+
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease;
+}
+
+.search-popup.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.search-popup p {
+    line-height: 1.5;
+}
+
+.search-popup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.search-popup-buttons button {
+    font-family: "DynaPuff", system-ui;
+    font-size: 14px;
+
+    background-color: #EAF5FF;
+    color: #3639d8;
+
+    border: 2px solid #91c9f5;
+    border-radius: 15px;
+
+    padding: 12px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.search-popup-buttons button:hover {
+    background-color: #fce5f0;
+    border-color: #da2b5d;
+    color: #da2b5d;
+    transform: translateY(-3px);
+}
+
 .about-content {
     font-family: "DynaPuff", system-ui;
     background-color: white;
@@ -247,6 +329,78 @@ main {
     color: #0b2171;
     line-height: 1.4;
 }
+
+.discover-main {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 30px 20px 180px;
+    box-sizing: border-box;
+}
+
+.discover-content {
+    font-family: "DynaPuff", system-ui;
+    background-color: white;
+    width: 90%;
+    max-width: 850px;
+    border-radius: 25px;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 4;
+    pointer-events: auto;
+}
+
+.discover-content h1 {
+    color: #3639d8;
+}
+
+.discover-content > p {
+    font-family: "Playpen Sans", cursive;
+    color: #0b2171;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.discover-card {
+    background-color: #f0f7ff;
+    border-radius: 18px;
+    padding: 15px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.discover-card:hover {
+    transform: translateY(-5px);
+}
+
+.discover-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.discover-card h2 {
+    color: #3639d8;
+    font-size: 19px;
+}
+
+.discover-card p {
+    font-family: "Playpen Sans", cursive;
+    color: #0b2171;
+    font-size: 13px;
+}
+
 
 #Hills {
     position: fixed;
@@ -355,4 +509,20 @@ main {
     50% {
         border-color: transparent;
     }
+}
+
+@media (max-width: 600px) {
+
+    .discover-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discover-content {
+        padding: 20px;
+    }
+
+    .discover-content h1 {
+        font-size: 23px;
+    }
+
 }
