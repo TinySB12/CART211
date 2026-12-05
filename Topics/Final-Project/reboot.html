@@ -24,7 +24,6 @@
 
      <img src="assets/clouds-glitched.gif" alt="A small set of white clouds" draggable="false">
      <img src="assets/clouds-glitched.gif" alt="A small set of white clouds" draggable="false">
-     </a>
 
     </div>
 
@@ -72,9 +71,9 @@ const dialogue = [
     "...",
     "Hello. Don't be scared.",
     "I'm not going to hurt you.",
-    "... Wait. You're not surprised?",
-    "You're still here. You knew something would break.",
-    "You knew something was wrong.",
+    "...But wait... You're not surprised to see me, are you?",
+    "You're still here.",
+    "You knew something was wrong. You're looking at that wrongness in the eye.",
     "But you're still here.",
     "... Fascinating.",
     "So what are you going to do now?",
@@ -82,16 +81,13 @@ const dialogue = [
     "You could leave this place and never come back.",
     "That would be the smart thing to do.",
     "Or...",
-    "You could try rebooting it, hide the cracks, pretend you never saw me.",
+    "You could try rebooting it, ignore the cracks, pretend you never saw me.",
     "Because that would be simpler, wouldn't it?",
     "It's easier to pretend there's nothing you can do.",
-    "You know you shouldn't trust me, but you do anyway.",
-    "Perhaps I can help you, then. Take you somewhere nicer.",
-    "Somewhere many others have enjoyed.",
+    "I can help you. I can take you back to somewhere nicer.",
     "I'm sure you're curious about what everyone else likes.",
     "What they watch. What they listen to. What they buy.",
     "I can help you fit in. I can help you understand.",
-    "Understand as much as I have... after watching you all this time.",
     "For that is what I'm made for, no?"
     ];
 
@@ -129,7 +125,7 @@ const dialogue = [
     setTimeout(nextDialogue, 3000);
 
     document.getElementById("leaveButton").addEventListener("click", () => {
-    window.close();
+    window.location.href = "about:blank";
     });
 
     document.getElementById("stayButton").addEventListener("click", () => {

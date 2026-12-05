@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="default.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
+
+    <title>Quiz - SafeSearch</title>
+
+</head>
+
+<body>
+
+    <div class="clouds">
+
+        <img src="assets/clouds.png" alt="A small set of white clouds" draggable="false">
+        <img src="assets/clouds.png" alt="A small set of white clouds" draggable="false">
+
+        <a href="error.html" id="GlitchCloudLink" aria-label="Something went wrong">
+            <img src="assets/glitched-Cloud.gif" id="GlitchCloud" alt="Glitched cloud" draggable="false">
+        </a>
+
+    </div>
+
+
+    <div class="top-container">
+
+        <a href="index.html">Main</a>
+
+        <a href="about.html">About</a>
+
+        <a href="quiz.html">Quiz</a>
+
+        <a href="discover.html">Discover</a>
+
+    </div>
+
+
+    <main class="quiz-main">
+
+        <img src="assets/logo.png" id="Logo" draggable="false" alt="Safesearch Logo">
+
+
+        <div class="quiz-content">
+
+            <div id="quizArea">
+
+                <h1>Get to Know You!</h1>
+
+                <p>
+                    We'd love to learn a little more about you!
+                    Answer a few questions and discover your
+                    perfect little corner of the internet.
+                </p>
+
+                <div class="quiz-progress">
+                    <div class="quiz-progress-fill" id="progressFill"></div>
+                </div>
+
+                <p id="questionNumber">Question 1 of 7</p>
+
+                <h2 class="quiz-question" id="questionText"></h2>
+
+
+                <div class="quiz-options">
+
+                    <button id="option1"></button>
+                    <button id="option2"></button>
+                    <button id="option3"></button>
+                    <button id="option4"></button>
+
+                </div>
+
+
+                <button class="quiz-next" id="nextButton" disabled>
+                    Next!
+                </button>
+
+            </div>
+
+
+            <div class="quiz-result" id="quizResult">
+
+                <h1>All Done!</h1>
+
+                <h2 id="resultTitle"></h2>
+
+                <p id="resultDescription"></p>
+
+                <p id="resultEnding"></p>
+
+                <button class="quiz-next" id="backButton">
+                    Back to Safesearch!
+                </button>
+
+                <p class="quiz-note">
+                    Thank you for helping us make your experience wonderful!
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <img src="assets/hills.png" id="Hills" draggable="false" alt="Green hills with flowers">
+
+
+<script>
+
+    // Keep track of the quiz
+
+    let currentQuestion = 0;
+    let selectedAnswer = 0;
+
+    let curiousAnswers = 0;
+    let cautiousAnswers = 0;
+
+
+    // Quiz questions
+
+    const questions = [
+
+        "You're exploring a new website. What do you do?",
+
+        "A new recommendation appears on your homepage. What's your reaction?",
+
+        "What keeps you coming back to an online community?",
+
+        "Your browser has hundreds of bookmarks. What happens next?",
+
+        "A website asks you to create an account to unlock something special.",
+
+        "You see an advertisement for something you were just thinking about.",
+
+        "Before leaving a website, what's the last thing you usually do?"
+
+    ];
+
+
+    // Answer options
+
+    const options = [
+
+        ["Explore every corner!", "Save the interesting bits.", "Look for something familiar.", "Share it with someone!"],
+
+        ["Give it a chance!", "Check who recommended it.", "Ignore it and keep browsing.", "Wonder how it found me..."],
+
+        ["The familiar faces.", "Interesting conversations.", "The feeling of belonging.", "Something new every time!"],
+
+        ["Organize everything neatly.", "Keep collecting more!", "Delete things I don't need.", "Forget they're even there."],
+
+        ["Sign up right away!", "Read the fine print first.", "Look for a guest option.", "Decide it's not worth it."],
+
+        ["What a coincidence!", "That's actually pretty useful.", "A little suspicious, honestly.", "Why am I seeing this?"],
+
+        ["Save something for later.", "Check one last thing.", "Close all my tabs.", "Just disappear without a trace."]
+
+    ];
+
+
+    // Connect HTML elements to JavaScript
+
+    const questionText = document.getElementById("questionText");
+    const questionNumber = document.getElementById("questionNumber");
+
+    const option1 = document.getElementById("option1");
+    const option2 = document.getElementById("option2");
+    const option3 = document.getElementById("option3");
+    const option4 = document.getElementById("option4");
+
+    const nextButton = document.getElementById("nextButton");
+    const progressFill = document.getElementById("progressFill");
+
+
+    // Display a question
+
+    function displayQuestion() {
+
+        questionText.textContent = questions[currentQuestion];
+
+        questionNumber.textContent = "Question " + (currentQuestion + 1) + " of 7";
+
+        option1.textContent = options[currentQuestion][0];
+        option2.textContent = options[currentQuestion][1];
+        option3.textContent = options[currentQuestion][2];
+        option4.textContent = options[currentQuestion][3];
+
+        progressFill.style.width = (currentQuestion / 7) * 100 + "%";
+
+        selectedAnswer = 0;
+
+        nextButton.disabled = true;
+
+        nextButton.textContent = "Next!";
+
+    }
+
+
+    // Select an answer
+
+    option1.addEventListener("click", function() {
+
+        selectedAnswer = 1;
+        selectButton(option1);
+
+    });
+
+    option2.addEventListener("click", function() {
+
+        selectedAnswer = 2;
+        selectButton(option2);
+
+    });
+
+    option3.addEventListener("click", function() {
+
+        selectedAnswer = 3;
+        selectButton(option3);
+
+    });
+
+    option4.addEventListener("click", function() {
+
+        selectedAnswer = 4;
+        selectButton(option4);
+
+    });
+
+
+    // Highlight the selected answer
+
+    function selectButton(button) {
+
+        option1.classList.remove("selected");
+        option2.classList.remove("selected");
+        option3.classList.remove("selected");
+        option4.classList.remove("selected");
+
+        button.classList.add("selected");
+
+        nextButton.disabled = false;
+
+    }
+
+
+    // Move to the next question
+
+    nextButton.addEventListener("click", function() {
+
+        if (selectedAnswer === 0) {
+            return;
+        }
+
+
+        // Count the selected answers
+
+        if (selectedAnswer === 1) {
+
+            curiousAnswers++;
+
+        }
+
+        if (selectedAnswer === 2 || selectedAnswer === 3) {
+
+            cautiousAnswers++;
+
+        }
+
+
+        currentQuestion++;
+
+
+        if (currentQuestion < 7) {
+
+            displayQuestion();
+
+        } else {
+
+            showResults();
+
+        }
+
+    });
+
+
+    function showResults() {
+
+        document.getElementById("quizArea").style.display = "none";
+
+        document.getElementById("quizResult").style.display = "block";
+
+        progressFill.style.width = "100%";
+
+
+        if (cautiousAnswers >= 4) {
+
+            document.getElementById("resultTitle").textContent =
+                "The Thoughtful Explorer";
+
+            document.getElementById("resultDescription").textContent =
+                "You like to take your time and think things through. You notice the little details and prefer knowing what you're getting into.";
+
+        }
+
+        else if (curiousAnswers >= 4) {
+
+            document.getElementById("resultTitle").textContent =
+                "The Curious Adventurer";
+
+            document.getElementById("resultDescription").textContent =
+                "There's always something new waiting to be discovered! You love exploring and finding things you never knew existed.";
+
+        }
+
+        else {
+
+            document.getElementById("resultTitle").textContent =
+                "The Happy Wanderer";
+
+            document.getElementById("resultDescription").textContent =
+                "You enjoy a little bit of everything. You like keeping your options open and seeing where the internet takes you.";
+
+        }
+
+
+        document.getElementById("resultEnding").textContent =
+            "We've learned quite a bit about you! Thank you for sharing. ♡";
+
+    }
+
+
+    document.getElementById("backButton").addEventListener("click", function() {
+
+        window.location.href = "index.html";
+
+    });
+
+
+    // Start the quiz
+
+    displayQuestion();
+
+</script>
+
+
+</body>
+
+</html>
