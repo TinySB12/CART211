@@ -1,9 +1,10 @@
 
 body {
-
     background: none;
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 body::before {
@@ -19,9 +20,6 @@ body::before {
     z-index: -2;
     pointer-events: none;
 }
-
-
-
 
 .top-container {
     font-family: "DynaPuff", system-ui;
@@ -655,8 +653,99 @@ main {
 }
 
 
+@media (max-width: 720px) {
 
-@media (max-width: 600px) {
+    .top-container {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95%;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        z-index: 10;
+    }
+
+    .top-container a {
+        flex: 1;
+        min-width: 0;
+        height: 45px;
+        padding: 0 5px;
+        font-size: 12px;
+        border-radius: 15px;
+        border: 2px solid #3639d8;
+        white-space: nowrap;
+    }
+
+    .top-container a:hover {
+    color: #da2b5d;
+    border-color: #da2b5d;
+}
+
+}
+
+
+@media (max-width: 720px) {
+
+    footer {
+        padding: 25px 15px;
+    }
+
+    footer h2 {
+        font-size: 20px;
+    }
+
+    footer p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    footer div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    footer a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+}
+
+
+@media (max-width: 720px) {
+
+    .about-content {
+        width: 90%;
+        max-width: 600px;
+        padding: 30px 40px;
+    }
+
+    .about-content h1 {
+        font-size: 26px;
+    }
+
+    .about-content h2 {
+        font-size: 21px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+    }
+
+    #Logo {
+        width: 200px;
+        margin-top: 30px;
+    }
+
+}
+
+
+@media (max-width: 720px) {
 
     .quiz-content {
         padding: 22px;
@@ -668,7 +757,7 @@ main {
 
 }
 
-@media (min-width: 600px) {
+@media (min-width: 720px) {
     body:has(.about-content) {
         height: auto;
         min-height: 100vh;
@@ -686,7 +775,7 @@ main {
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
 
     .category-grid {
         grid-template-columns: 1fr;
